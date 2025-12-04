@@ -1,0 +1,213 @@
+/* === CONTAINER === */
+.login-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.login-photo {
+  width: 65%;
+  overflow: hidden;
+  position: relative;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+}
+
+.login-card {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: wheat;
+  padding: 3rem 2.5rem;
+  gap: 2rem;
+}
+
+/* === HEADER === */
+.login-header {
+  h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  p {
+    font-size: 1rem;
+    color: #666;
+    margin: 0.5rem 0 0;
+  }
+}
+
+/* === FORM === */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-wrapper {
+  position: relative;
+
+  label {
+    font-size: 0.9rem;
+    color: #444;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #fff;
+    transition: border 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #000;
+
+      ~ .input-line {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.input-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #000;
+  transition: width 0.3s ease;
+  transform: translateX(-50%);
+}
+
+/* Password toggle */
+.password-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Form options */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+
+  input {
+    accent-color: #000;
+  }
+}
+
+.forgot-password,
+.create-account {
+  color: #000;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.login-btn {
+  background: #000;
+  color: white;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+
+  &:hover {
+    background: #333;
+  }
+}
+
+.register-link {
+  p {
+    text-align: center;
+    color: #666;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+}
+
+/* === RESPONSIVE: MÀN HÌNH NHỎ === */
+@media (max-width: 992px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  /* ẢNH: ở trên, chiếm 35% chiều cao */
+  .login-photo {
+    flex: 0 0 35vh;
+    min-height: 200px;
+
+    img {
+      transform: scale(1.1);
+    }
+  }
+
+  /* FORM: chiếm hết phần dưới */
+  .login-card {
+    flex: 1;
+    padding: 2.5rem 2rem;
+    gap: 1.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .login-photo {
+    flex: 0 0 28vh;
+    min-height: 160px;
+  }
+
+  .login-card {
+    padding: 2rem 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .login-header h3 {
+    font-size: 1.8rem;
+  }
+}
